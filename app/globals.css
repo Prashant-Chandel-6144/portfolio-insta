@@ -7,12 +7,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-onest);
-  --font-heading: var(--font-onest);
-  --color-azure: var(--azure);
-  --color-mint: var(--mint);
-  --color-sky-wash: var(--sky-wash);
-  --color-mint-wash: var(--mint-wash);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+  --color-ember: var(--ember);
+  --color-amber: var(--amber);
+  --color-good: var(--good);
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -52,32 +52,31 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Dark palette taken from the MathSprint icon: navy ground, azure and mint light. */
+/* Black ground, warm white text, one ember-orange light source. */
 :root {
   color-scheme: dark;
-  --azure: #5cb8ff;
-  --mint: #45e3d0;
-  --sky-wash: #0a1c49;
-  --mint-wash: #062c3e;
+  --ember: #ff7a2b;
+  --amber: #ffb224;
+  --good: #3ddc97;
 
-  --background: #020824;
-  --foreground: #f2f6ff;
-  --card: #0a1538;
-  --card-foreground: #f2f6ff;
-  --popover: #0a1538;
-  --popover-foreground: #f2f6ff;
-  --primary: #45e3d0;
-  --primary-foreground: #020824;
-  --secondary: #16264f;
-  --secondary-foreground: #f2f6ff;
-  --muted: #0a1538;
-  --muted-foreground: #afbcdb;
-  --accent: #16264f;
-  --accent-foreground: #f2f6ff;
-  --destructive: #ff8f98;
-  --border: #22325f;
-  --input: #22325f;
-  --ring: #5cb8ff;
+  --background: #000000;
+  --foreground: #ebe8e2;
+  --card: #0a0807;
+  --card-foreground: #ebe8e2;
+  --popover: #0a0807;
+  --popover-foreground: #ebe8e2;
+  --primary: #ebe8e2;
+  --primary-foreground: #000000;
+  --secondary: #191410;
+  --secondary-foreground: #ebe8e2;
+  --muted: #191410;
+  --muted-foreground: #a8a29a;
+  --accent: #191410;
+  --accent-foreground: #ebe8e2;
+  --destructive: #ff6b75;
+  --border: #2a241f;
+  --input: #2a241f;
+  --ring: #ff7a2b;
   --radius: 0.75rem;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -108,32 +107,64 @@
   h1,
   h2,
   h3 {
+    @apply font-heading;
     text-wrap: balance;
   }
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--azure);
+    outline: 2px solid var(--ember);
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--mint);
+    background: var(--ember);
     color: var(--background);
   }
 }
 
-/* Still version of the hero light. Shows until WebGL draws, or instead of it. */
-.flow-fallback {
-  background:
-    radial-gradient(55% 70% at 82% 30%, #0d4c93 0%, #072a62 45%, transparent 100%),
-    radial-gradient(45% 55% at 62% 85%, #0b5563 0%, transparent 100%),
-    var(--background);
+/* Fine page grid, and a brighter copy of it that shows only near the pointer. */
+.grid-lines,
+.grid-lit {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: 50% 0;
+}
+.grid-lines {
+  --line: rgb(255 240 225 / 0.055);
+}
+.grid-lit {
+  --line: rgb(255 122 43 / 0.55);
+  opacity: 0;
+  mask-image: radial-gradient(220px circle at var(--x, 50%) var(--y, 0), #000, transparent);
+  transition: opacity 400ms ease;
 }
 
-/* Dot grid that clears towards the middle, so text on top stays easy to read. */
-.dot-field {
-  background-image: radial-gradient(#2c4079 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(75% 65% at 50% 45%, transparent 35%, #000 100%);
+.ember-glow {
+  background: radial-gradient(
+    50% 60% at 50% 0%,
+    rgb(255 110 30 / 0.3) 0%,
+    rgb(255 100 20 / 0.12) 45%,
+    transparent 100%
+  );
+}
+
+.ember-text {
+  background: linear-gradient(95deg, #ff7a2b 10%, #ff8f1f 55%, #ffb224);
+  background-clip: text;
+  color: transparent;
+}
+
+.orb {
+  background: radial-gradient(circle at 50% 45%, #ffa04d 0%, #ff6a14 30%, #c43c05 62%, #5a1703 100%);
+  box-shadow:
+    0 0 0 10px #000,
+    0 0 0 11px rgb(255 122 43 / 0.45),
+    0 0 0 24px rgb(0 0 0 / 0.6),
+    0 0 0 25px rgb(255 122 43 / 0.2),
+    0 0 130px 30px rgb(255 100 20 / 0.38);
 }
 
 .enter {
